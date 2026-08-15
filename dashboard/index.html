@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognitive Radar — DRL Experiment Suite</title>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="top-nav">
+        <div class="logo">
+            <span class="pulse-ring"></span>
+            <h1>COGNITIVE RADAR <span class="subtitle">· DRL EXPERIMENT SUITE</span></h1>
+        </div>
+        <div class="header-stats">
+            <div class="stat-badge">
+                <span class="label">EPISODE</span>
+                <span id="episode-num" class="value">1</span>
+            </div>
+            <div class="stat-badge">
+                <span class="label">STEP</span>
+                <span id="step-num" class="value">0</span>
+            </div>
+            <div class="stat-badge algo-badge">
+                <span class="label">AGENT</span>
+                <span id="algo-badge" class="value highlight">---</span>
+            </div>
+            <div class="connection">
+                <span id="connection-status" class="dot disconnected"></span>
+                <span id="connection-label">DISCONNECTED</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Experiment Tab Bar -->
+    <div class="tab-bar-container">
+        <div class="tab-bar" id="tab-bar">
+            <!-- Tabs injected via JS -->
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-container">
+        
+        <!-- Experiment Info Banner -->
+        <div class="experiment-banner" id="exp-banner">
+            <div class="banner-content">
+                <h2 id="exp-title">---</h2>
+                <h3 id="exp-subtitle">---</h3>
+                <p id="exp-desc">---</p>
+            </div>
+            <div class="banner-metrics">
+                <div class="metric"><span class="label">Success</span><span class="val" id="exp-val-success">---</span></div>
+                <div class="metric"><span class="label">Mean Gain</span><span class="val" id="exp-val-gain">---</span></div>
+                <div class="metric"><span class="label">Mean Error</span><span class="val" id="exp-val-error">---</span></div>
+            </div>
+        </div>
+
+        <!-- 2x2 Grid -->
+        <div class="grid-layout">
+            <!-- Top Left: 3D Beam Pattern -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>ANTENNA RADIATION PATTERN</h2>
+                    <span class="unit">[Normalized Power]</span>
+                </div>
+                <div id="plot-beam" class="plot-container"></div>
+            </div>
+
+            <!-- Top Right: Target Tracker -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>TARGET TRAJECTORY & BEAM TRACK</h2>
+                    <span class="unit">[meters]</span>
+                </div>
+                <div id="plot-tracker" class="plot-container"></div>
+            </div>
+
+            <!-- Bottom Left: Phase Weights -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>ARRAY PHASE WEIGHTS</h2>
+                    <span class="unit">[radians]</span>
+                </div>
+                <div id="plot-phases" class="plot-container"></div>
+            </div>
+
+            <!-- Bottom Right: Live Metrics -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>LIVE TRACKING PERFORMANCE</h2>
+                    <span class="unit">[Rolling 200 steps]</span>
+                </div>
+                <div id="plot-metrics" class="plot-container"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Control Bar -->
+    <footer class="control-bar">
+        <div class="controls">
+            <button id="btn-play" class="btn primary">
+                <span class="icon">▶</span> PLAY
+            </button>
+            <button id="btn-pause" class="btn secondary">
+                <span class="icon">⏸</span> PAUSE
+            </button>
+            <button id="btn-reset" class="btn secondary">
+                <span class="icon">🔄</span> RESET
+            </button>
+        </div>
+
+        <div class="speed-control">
+            <label>SPEED: <span id="speed-val">1.0x</span></label>
+            <input type="range" id="speed-slider" min="0.1" max="3.0" step="0.1" value="1.0">
+        </div>
+
+        <div class="live-stats">
+            <div class="stat-item">
+                <span class="label">CURRENT GAIN</span>
+                <span id="stat-gain" class="value mono">0.000</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">TRACK ERROR</span>
+                <span id="stat-error" class="value mono">0.0°</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">STEP REWARD</span>
+                <span id="stat-reward" class="value mono">0.00</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
